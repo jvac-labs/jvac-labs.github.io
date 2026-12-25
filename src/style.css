@@ -582,18 +582,43 @@ footer {
     min-height: 380px;
   }
 }
+/* A tablet held upright: the full height would be mostly empty. */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .hero {
+    min-height: 560px;
+  }
+}
 @media (max-width: 760px) {
+  /* As tall as what is in it, so the creations already show below. */
+  .hero {
+    min-height: 0;
+  }
+  .hero nav {
+    padding-block: 14px;
+  }
   .opening {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-top: 32px;
+    gap: 0;
+    padding-top: 20px;
+    padding-bottom: 56px;
     text-align: center;
   }
+  /* The drawing comes before the name. */
+  .maker {
+    order: -1;
+  }
   .lead {
+    margin-top: 14px;
     margin-inline: auto;
   }
   canvas {
-    max-width: 300px;
+    max-width: 190px;
+  }
+  section {
+    padding-top: 40px;
+  }
+  h2 {
+    font-size: 30px;
   }
   .project {
     grid-template-columns: minmax(0, 1fr);
@@ -602,12 +627,50 @@ footer {
     max-width: none;
     margin-bottom: 0;
   }
+  .project h3 {
+    margin-top: 0;
+    font-size: 32px;
+  }
+  .works {
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .works article {
+    min-height: 0;
+  }
+  .works .next {
+    min-height: 210px;
+  }
+  .about h3 {
+    font-size: 28px;
+  }
+  .about p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .tile {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+  }
+  .tile img {
+    width: 42px;
+    height: 42px;
+  }
+  .btn {
+    margin-top: 18px;
+    padding: 12px 22px;
+  }
   .phones {
-    height: 400px;
+    height: 290px;
   }
   .phone {
-    width: 210px;
-    right: 0;
+    top: 20px;
+    width: 170px;
+    border-width: 5px;
+    border-radius: 26px;
+    right: 14px;
   }
   .phone:nth-child(2),
   .project:hover .phone:nth-child(2) {
@@ -619,17 +682,104 @@ footer {
   }
   .chip {
     right: -8px;
+    bottom: 96px;
+    padding: 8px 14px;
+    font-size: 14px;
   }
   .chip + .chip {
     right: auto;
     left: -8px;
     bottom: 16px;
   }
+  .intro {
+    margin-top: 10px;
+    font-size: 16px;
+  }
   .people {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 20px;
   }
+  .side {
+    min-height: 0;
+    padding: 20px;
+    border-radius: 22px;
+  }
+  /* The card is as tall as its front, and grows when it turns over. */
+  .person input:not(:checked) + .turn .back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .side svg {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .back .title {
+    margin-bottom: 6px;
+    font-size: 20px;
+  }
+  .what,
+  .agent,
+  .more {
+    font-size: 15px;
+  }
+  .more {
+    padding-top: 12px;
+  }
+  .fact {
+    grid-template-columns: 80px minmax(0, 1fr);
+    padding: 2px 0;
+    font-size: 14px;
+  }
+  /* The button to copy matters more here: the QR code is for another phone. */
   .support {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+  .support h2 {
+    font-size: 26px;
+  }
+  .support p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .support .key {
+    font-size: 13px;
+  }
+  .support .btn {
+    width: 100%;
+  }
+  .support figure {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .support img {
+    flex: none;
+    width: 124px;
+    height: 124px;
+    margin: 0;
+    border-radius: 12px;
+  }
+  .support figcaption {
+    margin: 0;
+    font-size: 14px;
+  }
+  footer {
+    margin-top: 40px;
+  }
+  .foot {
+    gap: 2px 24px;
+    padding-block: 16px;
   }
   .foot .name {
     flex-basis: 100%;

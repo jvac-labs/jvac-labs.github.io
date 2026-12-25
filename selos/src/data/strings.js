@@ -8,7 +8,7 @@ const STRINGS = {
     ctaTry: "Gerar uma senha",
     ctaMeet: "Conhecer o app",
     // What the app can make of the words in the card "word". Never a real one.
-    example: "G!rassolNaJan3la",
+    example: "G!ra5sol#Kz7&mW2+pX9",
     exampleNote: "Exemplo: gere a sua",
     exampleOnly: "É só um exemplo. Gere a sua.",
     soon: "Em breve no",
@@ -89,8 +89,8 @@ const STRINGS = {
       [
         "word",
         "Use uma palavra",
-        "“girassol na janela” pode virar “G!rassolNaJan3la”.",
-        "Escolha uma palavra ou frase curta e o Selos disfarça. Por exemplo, “girassol na janela” pode virar “G!rassolNaJan3la”.",
+        "“girassol” vira “G!ra5sol” e ganha caracteres sorteados.",
+        "Escolha uma palavra, e o Selos disfarça e completa com caracteres sorteados. Por exemplo, “girassol” pode virar “G!ra5sol#Kz7&mW2+pX9”.",
         true,
       ],
       [
@@ -169,7 +169,7 @@ const STRINGS = {
     ctaTry: "Generate a password",
     ctaMeet: "See the app",
     // What the app can make of the words in the card "word". Never a real one.
-    example: "$unsh1neMornings",
+    example: "$unsh1ne#Kz7&mW2+pX9",
     exampleNote: "Example: make yours",
     exampleOnly: "This is just an example. Make yours.",
     soon: "Coming soon on",
@@ -255,8 +255,8 @@ const STRINGS = {
       [
         "word",
         "Use a word",
-        "“sunshine mornings” can become “$unsh1neMornings”.",
-        "Pick a word or a short phrase and Selos disguises it. For example, “sunshine mornings” can become “$unsh1neMornings”.",
+        "“sunshine” becomes “$unsh1ne”, plus random characters.",
+        "Pick a word, and Selos disguises it and adds random characters. For example, “sunshine” can become “$unsh1ne#Kz7&mW2+pX9”.",
         true,
       ],
       [
@@ -334,7 +334,7 @@ const STRINGS = {
     ctaTry: "Generar una contraseña",
     ctaMeet: "Conocer la app",
     // What the app can make of the words in the card "word". Never a real one.
-    example: "G!rasolDelJard1n",
+    example: "G!rasol4#Kz7&mW2+pX9",
     exampleNote: "Ejemplo: genera la tuya",
     exampleOnly: "Es solo un ejemplo. Genera la tuya.",
     soon: "Muy pronto en",
@@ -420,8 +420,8 @@ const STRINGS = {
       [
         "word",
         "Usa una palabra",
-        "“girasol del jardin” puede ser “G!rasolDelJard1n”.",
-        "Elige una palabra o frase corta y Selos la disfraza. Por ejemplo, “girasol del jardin” puede convertirse en “G!rasolDelJard1n”.",
+        "“girasol” pasa a “G!rasol” y gana caracteres al azar.",
+        "Elige una palabra, y Selos la disfraza y la completa con caracteres al azar. Por ejemplo, “girasol” puede convertirse en “G!rasol4#Kz7&mW2+pX9”.",
         true,
       ],
       [

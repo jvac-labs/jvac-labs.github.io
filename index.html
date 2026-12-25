@@ -29,7 +29,8 @@
     <!-- For now, the name as in the opening: the logo is still to be drawn. -->
     <link rel="icon" type="image/png" href="src/icon.png?v=fbbf3bd3" />
     <link rel="apple-touch-icon" href="src/icon-phone.png?v=d8d4a610" />
-    <link rel="stylesheet" href="src/style.css?v=533ef474" />
+    <link rel="stylesheet" href="src/style.css?v=ff0f71a1" />
+    <link rel="preload" href="src/mesh.js?v=85ed887d" as="script" />
   </head>
   <body>
     <header class="hero" id="topo">
@@ -50,32 +51,13 @@
           </p>
         </div>
         <div class="maker">
-          <!-- The same lamp, still: it shows until the mesh is ready. -->
-          <svg class="still" viewBox="-18 -18 236 236" aria-hidden="true">
-            <defs>
-              <linearGradient
-                id="glow"
-                gradientUnits="userSpaceOnUse"
-                x1="20"
-                y1="200"
-                x2="180"
-                y2="10"
-              >
-                <stop stop-color="#4a60c0" />
-                <stop offset="0.5" stop-color="#4cbfc8" />
-                <stop offset="1" stop-color="#e6fff8" />
-              </linearGradient>
-            </defs>
-            <path
-              stroke="url(#glow)"
-              d="M100 18A56 56 0 0 0 66 119C75 127 78 134 78 144H122C122 134 125 127 134 119A56 56 0 0 0 100 18ZM80 162H120M88 180H112M84 88L100 104 116 88M100 104V142"
-            />
-          </svg>
           <canvas
             id="malha"
             role="img"
             aria-label="Uma malha de pontos que forma uma lâmpada, um lápis, um código, um frasco e um celular"
           ></canvas>
+          <!-- Right here, so that the lamp is drawn before the page first shows. -->
+          <script src="src/mesh.js?v=85ed887d"></script>
         </div>
       </div>
     </header>
@@ -88,8 +70,12 @@
             <div class="secret" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="frost"></div>
             <div class="about">
-              <h3>A próxima</h3>
-              <p>Já está no laboratório. Ainda não dá para mostrar.</p>
+              <h3>A próxima ideia</h3>
+              <p>
+                Já estamos trabalhando nela. Ainda não dá para mostrar, mas logo
+                estará com você.
+                <a href="#apoie">Seu apoio</a> ajuda a chegar mais rápido.
+              </p>
             </div>
           </article>
         </div>
@@ -137,7 +123,7 @@
               width="240"
               height="240"
             />
-            <figcaption>Aponte a câmera no app do seu banco</figcaption>
+            <figcaption>Aponte a câmera do app do seu banco</figcaption>
           </figure>
         </div>
       </section>
@@ -154,12 +140,11 @@
       </div>
     </footer>
     <script src="src/data/agents.js?v=15c9abb6"></script>
-    <script src="src/data/projects.js?v=468a6c0a"></script>
+    <script src="src/data/projects.js?v=04c57e73"></script>
     <script src="src/components/safe.js?v=36ff9de2"></script>
     <script src="src/components/agentCard.js?v=91c8502f"></script>
     <script src="src/components/projectCard.js?v=6a53dd2c"></script>
     <script src="src/main.js?v=3bca291c"></script>
     <script src="src/support.js?v=37104a93"></script>
-    <script src="src/mesh.js?v=cf975f1d"></script>
   </body>
 </html>

@@ -20,6 +20,6 @@ const PROJECTS = [
         alt: "Tela do Selos que cria senhas",
       },
     ],
-    chips: ["Senha forte", "Funciona sem internet"], // up to two
+    chips: ["Senhas fortes e cofre seguro", "Grátis até 15 senhas"], // up to two
   },
 ];

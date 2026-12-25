@@ -161,6 +161,7 @@ let shape = 0;
 let before = 0;
 let changedAt = -CHANGE;
 let restFrom = 0;
+let bornAt = 0; // when it was first drawn
 let shaken = 0;
 let frame = 0;
 let visible = false;
@@ -175,7 +176,10 @@ const draw = (now) => {
   mouse.x += (target.x - mouse.x) * 0.12;
   mouse.y += (target.y - mouse.y) * 0.12;
   mouse.on += (target.on - mouse.on) * 0.08;
-  const sway = calm.matches ? 0 : Math.sin(now / 2400) * 0.22;
+  // It shows still, facing the person, and comes to life little by little.
+  const age = Math.max(0, now - bornAt);
+  const awake = ease(Math.min(1, age / 5000));
+  const sway = calm.matches ? 0 : Math.sin(age / 2400) * 0.22 * awake;
   const yaw = sway + ((mouse.x - half) / (size || 1)) * 0.9 * mouse.on;
   const pitch = -((mouse.y - half) / (size || 1)) * 0.6 * mouse.on;
   const [cosY, sinY] = [Math.cos(yaw), Math.sin(yaw)];
@@ -296,8 +300,9 @@ new ResizeObserver(() => {
   const sharp = Math.min(devicePixelRatio || 1, 2);
   canvas.width = canvas.height = Math.round(size * sharp);
   pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  bornAt ||= performance.now();
+  canvas.classList.add("lit");
   draw(performance.now());
-  canvas.parentElement.classList.add("ready");
 }).observe(canvas);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;

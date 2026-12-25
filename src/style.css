@@ -179,38 +179,8 @@ h1 {
   display: grid;
   justify-items: center;
 }
-.maker > * {
-  grid-area: 1 / 1;
-}
-.still {
-  width: 100%;
-  fill: none;
-  stroke-width: 11;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.4;
-  pointer-events: none;
-  animation: glow 1.4s ease-in-out infinite alternate;
-  transition: opacity 0.5s ease;
-}
-@keyframes glow {
-  from {
-    opacity: 0.18;
-  }
-}
-.ready .still {
-  animation: none;
-  opacity: 0;
-}
 canvas {
   opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.ready canvas {
-  opacity: 1;
-}
-canvas,
-.still {
   display: block;
   width: 100%;
   max-width: clamp(240px, 100svh - 160px, 480px);
@@ -219,6 +189,16 @@ canvas,
 canvas {
   cursor: pointer;
   touch-action: pan-y;
+}
+/* The lamp lights up, already made of points. */
+.lit {
+  opacity: 1;
+  animation: light-up 0.9s ease-out;
+}
+@keyframes light-up {
+  from {
+    opacity: 0;
+  }
 }
 
 section {
@@ -407,6 +387,11 @@ section {
   to {
     transform: translate(14px, -18px) rotate(8deg);
   }
+}
+.next a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 /* Ribbed glass: strips of light over the blur. */
 .frost {
@@ -694,8 +679,7 @@ footer {
     margin-top: 14px;
     margin-inline: auto;
   }
-  canvas,
-  .still {
+  canvas {
     max-width: clamp(180px, 34svh, 290px);
   }
   section {
@@ -723,7 +707,11 @@ footer {
     min-height: 0;
   }
   .works .next {
-    min-height: 210px;
+    min-height: 250px;
+  }
+  .next::after {
+    inset: 24% 0 0;
+    background: linear-gradient(#1a245600, #141c48 46%);
   }
   .about h3 {
     font-size: 28px;
@@ -820,7 +808,7 @@ footer {
     padding: 2px 0;
     font-size: 14px;
   }
-  /* The button to copy matters more here: the QR code is for another phone. */
+  /* The buttons to copy come first: the QR code is for another phone. */
   .support {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;

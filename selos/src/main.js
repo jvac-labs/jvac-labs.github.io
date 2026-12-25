@@ -66,16 +66,31 @@ const state = {
   lang: STRINGS[browserLang] ? browserLang : "en",
   enabled: { lowercase: true, uppercase: true, digits: true, special: true },
   fact: Math.floor(Math.random() * 6),
+  hidden: false,
 };
 const s = () => STRINGS[state.lang];
+let password = "";
+
+// Hidden, it keeps its size: one dot for each character.
+const showPassword = () => {
+  $("pw").textContent = state.hidden ? "•".repeat(password.length) : password;
+  $("hide").setAttribute("aria-pressed", state.hidden);
+  $("hide").setAttribute("aria-label", state.hidden ? s().show : s().hide);
+};
 
 const render = () => {
   const length = +$("length").value;
   const types = Object.keys(SETS).filter((t) => state.enabled[t]);
   $("lenOut").textContent = length;
-  $("regen").disabled = $("copy").disabled = !types.length;
+  const { min, max } = $("length");
+  $("length").style.setProperty(
+    "--fill",
+    `${((length - min) / (max - min)) * 100}%`,
+  );
+  $("hide").disabled = $("regen").disabled = $("copy").disabled = !types.length;
   if (!types.length) {
     // The warning takes the password's place; the box keeps its size.
+    showPassword();
     $("pw").textContent = s().noType;
     $("pw").classList.add("problem");
     $("meterLabel").textContent = "";
@@ -83,7 +98,8 @@ const render = () => {
     return;
   }
   $("pw").classList.remove("problem");
-  $("pw").textContent = generate(length, types);
+  password = generate(length, types);
+  showPassword();
   const bits =
     length * Math.log2(types.reduce((n, t) => n + SETS[t].length, 0));
   const index = LEVELS.reduce(
@@ -104,10 +120,10 @@ const renderChips = () => {
     chip.className = "chip";
     chip.setAttribute("role", "switch");
     chip.setAttribute("aria-checked", state.enabled[type]);
-    chip.innerHTML = `<span>${state.enabled[type] ? "✓" : "+"}</span>${HINTS[type]}<span class="chip-name">${s().types[type]}</span>`;
+    chip.innerHTML = `<span class="mark"></span>${HINTS[type]}<span class="chip-name">${s().types[type]}</span>`;
     chip.onclick = () => {
       state.enabled[type] = !state.enabled[type];
-      renderChips();
+      chip.setAttribute("aria-checked", state.enabled[type]);
       render();
     };
     $("chips").appendChild(chip);
@@ -179,6 +195,29 @@ phone.addEventListener("change", renderFeatures);
 addEventListener("resize", levelFeatures);
 document.fonts.ready.then(levelFeatures);
 
+// On phones the screenshots slide to the side, and the dots say which one it is.
+const markShot = () => {
+  const box = $("shots");
+  const middle = box.getBoundingClientRect().left + box.clientWidth / 2;
+  const away = [...box.children].map((shot) => {
+    const { left, width } = shot.getBoundingClientRect();
+    return Math.abs(left + width / 2 - middle);
+  });
+  const current = away.indexOf(Math.min(...away));
+  [...$("dots").children].forEach((dot, i) =>
+    dot.setAttribute("aria-current", i === current),
+  );
+};
+$("shots").addEventListener("scroll", markShot, { passive: true });
+$("dots").addEventListener("click", (event) => {
+  const index = [...$("dots").children].indexOf(event.target);
+  if (index < 0) return;
+  const box = $("shots");
+  const shot = box.children[index].getBoundingClientRect();
+  const gap = (box.clientWidth - shot.width) / 2;
+  box.scrollBy({ left: shot.left - box.getBoundingClientRect().left - gap });
+});
+
 const applyLanguage = () => {
   const strings = s();
   document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es" }[
@@ -202,13 +241,17 @@ const applyLanguage = () => {
       b.setAttribute("aria-pressed", b.dataset.lang === state.lang),
     );
   renderFeatures();
+  $("dots").innerHTML = SHOTS.map(
+    (key) =>
+      `<button type="button" aria-label="${strings.shots[key][0]}"></button>`,
+  ).join("");
   // Screenshot files: img/generator-pt.png, img/vault-en.png... A missing file
   // shows the placeholder text instead.
   $("shots").innerHTML = SHOTS.map(
     (key) => `
     <figure class="shot">
       <div class="phone"><div class="screen">
-        <img src="img/${key}-${state.lang}.png" alt="${strings.shots[key][0]}">
+        <img src="img/${key}-${state.lang}.png" alt="${strings.shots[key][0]}" width="750" height="1624">
       </div></div>
       <figcaption>${strings.shots[key][0]}<span>${strings.shots[key][1]}</span></figcaption>
     </figure>`,
@@ -216,6 +259,7 @@ const applyLanguage = () => {
   $("shots")
     .querySelectorAll("img")
     .forEach((img) => (img.onerror = () => img.replaceWith(strings.shotSoon)));
+  markShot();
   $("factStack").innerHTML = strings.facts.map((f) => `<p>${f}</p>`).join("");
   showFact();
   renderChips();
@@ -231,11 +275,35 @@ const toast = (text) => {
 };
 
 $("length").oninput = render;
-$("regen").onclick = render;
+// Plays a short animation of the style sheet again, even if it is still running.
+const play = (el, name) => {
+  el.classList.remove(name);
+  void el.offsetWidth;
+  el.classList.add(name);
+};
+$("regen").onclick = () => {
+  play($("regen"), "spin");
+  render();
+};
+$("hide").onclick = () => {
+  state.hidden = !state.hidden;
+  showPassword();
+};
+// "Generate a password" goes to the generator, already with a new one.
+document.querySelectorAll('a[href="#gerador"]').forEach((link) =>
+  link.addEventListener("click", () => {
+    render();
+    play($("gerador"), "called");
+  }),
+);
+let copyTimer;
 $("copy").onclick = async () => {
   if (!Object.values(state.enabled).some(Boolean)) return;
-  await navigator.clipboard.writeText($("pw").textContent);
+  await navigator.clipboard.writeText(password);
   toast(s().copied);
+  $("copy").classList.add("done");
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => $("copy").classList.remove("done"), 1800);
 };
 $("fact").onclick = () => {
   state.fact += 1;
@@ -249,3 +317,17 @@ document.querySelectorAll("[data-lang]").forEach(
     }),
 );
 applyLanguage();
+
+// A quick tap ends before the button has time to move: the pressed look stays
+// for a moment, so that the person sees it.
+document.addEventListener("pointerdown", (event) => {
+  const pressed = event.target.closest(
+    ".btn-primary, .icon-btn, .chip, .fact, .langs button",
+  );
+  if (!pressed) return;
+  pressed.classList.add("pressed");
+  const release = () =>
+    setTimeout(() => pressed.classList.remove("pressed"), 160);
+  addEventListener("pointerup", release, { once: true });
+  addEventListener("pointercancel", release, { once: true });
+});

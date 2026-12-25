@@ -15,7 +15,7 @@ const agentCard = ({ role, icon, about, facts, ending }, index) => {
           <span class="agent">Agente ${number}</span>
           <span class="title">${safe(role)}</span>
           <span class="what">${safe(about)}</span>
-          <span class="more">Ver arquivo confidencial</span>
+          <span class="more"><span class="touch">Toque</span><span class="click">Clique</span> para ver o arquivo confidencial</span>
         </span>
         <span class="side back">
           <span class="title">Arquivo Confidencial ${number}</span>

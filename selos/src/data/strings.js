@@ -9,6 +9,8 @@ const STRINGS = {
     soon: "Em breve no",
     regen: "Gerar outra senha",
     copy: "Copiar senha",
+    hide: "Esconder senha",
+    show: "Mostrar senha",
     length: "Tamanho",
     types: {
       lowercase: "Minúsculas",
@@ -163,6 +165,8 @@ const STRINGS = {
     soon: "Coming soon on",
     regen: "Generate another password",
     copy: "Copy password",
+    hide: "Hide password",
+    show: "Show password",
     length: "Length",
     types: {
       lowercase: "Lowercase",
@@ -321,6 +325,8 @@ const STRINGS = {
     soon: "Muy pronto en",
     regen: "Generar otra contraseña",
     copy: "Copiar contraseña",
+    hide: "Ocultar contraseña",
+    show: "Mostrar contraseña",
     length: "Longitud",
     types: {
       lowercase: "Minúsculas",

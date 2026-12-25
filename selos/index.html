@@ -27,7 +27,7 @@
     />
     <link rel="icon" type="image/png" href="img/logo.png" />
     <link rel="stylesheet" href="src/fonts.css?v=ea4b8bd3" />
-    <link rel="stylesheet" href="src/style.css?v=8592603e" />
+    <link rel="stylesheet" href="src/style.css?v=12fa368e" />
   </head>
   <body>
     <div class="wrap">
@@ -87,6 +87,20 @@
               <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
               <div class="meter-label" id="meterLabel"></div>
             </div>
+            <button class="icon-btn" id="hide" aria-pressed="false">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path class="slash" d="m3 3 18 18" />
+              </svg>
+            </button>
             <button class="icon-btn" id="regen" data-i18n-label="regen">
               <svg
                 viewBox="0 0 24 24"
@@ -109,8 +123,11 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <rect x="9" y="9" width="12" height="12" rx="2" />
-                <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                <g class="copy-idle">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                </g>
+                <path class="copy-done" d="m5 13 4.5 4.5L19 7" />
               </svg>
             </button>
           </div>
@@ -155,6 +172,7 @@
         <h2 data-i18n="shotsTitle"></h2>
         <p class="sub" data-i18n="shotsSub"></p>
         <div class="shots" id="shots"></div>
+        <div class="dots" id="dots"></div>
       </div>
     </section>
 
@@ -256,7 +274,8 @@
           </nav>
         </div>
         <div class="foot-end">
-          <span>© 2026 JVAC Labs</span><span data-i18n="footer"></span>
+          <a href="https://jvaclabs.com.br/">© 2026 JVAC Labs</a
+          ><span data-i18n="footer"></span>
         </div>
       </div>
     </footer>
@@ -264,7 +283,7 @@
     <div class="toast" id="toast" role="status"></div>
 
     <!-- Plain scripts, not modules, so the page opens with a double click. -->
-    <script src="src/data/strings.js?v=ee9efb4b"></script>
-    <script src="src/main.js?v=68026d0f"></script>
+    <script src="src/data/strings.js?v=a61c7c53"></script>
+    <script src="src/main.js?v=3e3f7bd5"></script>
   </body>
 </html>

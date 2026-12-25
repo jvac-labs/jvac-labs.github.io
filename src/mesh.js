@@ -31,14 +31,98 @@ const hero = document.querySelector(".hero");
 const canvas = document.getElementById("malha");
 const pen = canvas.getContext("2d");
 
+// Turns one line of a drawing into many tiny straight steps. The browser can
+// measure a line by itself, but on a phone that took seconds.
+const STEPS = 48; // for each curve
+const stepsOf = (line) => {
+  const tokens = line.match(/[A-Z]|-?[\d.]+/g);
+  const steps = [];
+  let [x, y, command, bendX, bendY] = [0, 0, "", 0, 0];
+  const number = () => Number(tokens.shift());
+  const go = (toX, toY) => steps.push([(x = toX), (y = toY)]);
+  const curve = (at) => {
+    for (let i = 1; i <= STEPS; i++) steps.push(at(i / STEPS));
+    [x, y] = steps.at(-1);
+  };
+  const bezier = (x1, y1, x2, y2, x3, y3) => {
+    const [x0, y0] = [x, y];
+    const mix = (t, p0, p1, p2, p3) =>
+      (1 - t) ** 3 * p0 +
+      3 * (1 - t) ** 2 * t * p1 +
+      3 * (1 - t) * t ** 2 * p2 +
+      t ** 3 * p3;
+    curve((t) => [mix(t, x0, x1, x2, x3), mix(t, y0, y1, y2, y3)]);
+    [bendX, bendY] = [2 * x3 - x2, 2 * y3 - y2];
+  };
+  // Every arc here is part of a circle.
+  const arc = (radius, large, clockwise, toX, toY) => {
+    const [halfX, halfY] = [(toX - x) / 2, (toY - y) / 2];
+    const half = Math.hypot(halfX, halfY);
+    const r = Math.max(radius, half);
+    const off = Math.sqrt(r * r - half * half) / half;
+    const side = large === clockwise ? -1 : 1;
+    const centerX = x + halfX - side * off * halfY;
+    const centerY = y + halfY + side * off * halfX;
+    const start = Math.atan2(y - centerY, x - centerX);
+    let turn = Math.atan2(toY - centerY, toX - centerX) - start;
+    if (clockwise && turn < 0) turn += 2 * Math.PI;
+    if (!clockwise && turn > 0) turn -= 2 * Math.PI;
+    curve((t) => [
+      centerX + r * Math.cos(start + turn * t),
+      centerY + r * Math.sin(start + turn * t),
+    ]);
+  };
+  while (tokens.length) {
+    if (/[A-Z]/.test(tokens[0])) command = tokens.shift();
+    if (command === "M" || command === "L") go(number(), number());
+    else if (command === "H") go(number(), y);
+    else if (command === "V") go(x, number());
+    else if (command === "Z") go(...steps[0]);
+    else if (command === "C")
+      bezier(number(), number(), number(), number(), number(), number());
+    else if (command === "S")
+      bezier(bendX, bendY, number(), number(), number(), number());
+    else {
+      const radius = number();
+      tokens.splice(0, 2); // The other radius, equal, and the rotation.
+      arc(radius, number(), number(), number(), number());
+    }
+  }
+  return steps;
+};
+// The line, with its length and the point at any distance from its start.
+const measure = (line) => {
+  const steps = stepsOf(line);
+  const reached = [0];
+  for (let i = 1; i < steps.length; i++)
+    reached.push(
+      reached[i - 1] +
+        Math.hypot(
+          steps[i][0] - steps[i - 1][0],
+          steps[i][1] - steps[i - 1][1],
+        ),
+    );
+  const pointAt = (distance) => {
+    let i = reached.findIndex((far) => far >= distance);
+    if (i < 0) i = reached.length - 1;
+    if (i === 0) return { x: steps[0][0], y: steps[0][1] };
+    const part = Math.min(
+      1,
+      (distance - reached[i - 1]) / (reached[i] - reached[i - 1] || 1),
+    );
+    const [from, to] = [steps[i - 1], steps[i]];
+    return {
+      x: from[0] + (to[0] - from[0]) * part,
+      y: from[1] + (to[1] - from[1]) * part,
+    };
+  };
+  return { length: reached.at(-1), pointAt };
+};
+
 // Every point of a drawing: where it is, and which way it faces.
 const pointsOf = (drawing) => {
-  const lines = drawing.split(/(?=M)/).map((d) => {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", d);
-    return path;
-  });
-  const lengths = lines.map((line) => line.getTotalLength());
+  const lines = drawing.split(/(?=M)/).map(measure);
+  const lengths = lines.map((line) => line.length);
   let length = lengths.reduce((sum, one) => sum + one, 0);
   let left = RINGS;
   return lines.flatMap((line, n) => {
@@ -48,10 +132,10 @@ const pointsOf = (drawing) => {
     length -= lengths[n];
     return Array.from({ length: rings }, (_, r) => {
       const at = (lengths[n] * r) / Math.max(1, rings - 1);
-      const { x, y } = line.getPointAtLength(at);
+      const { x, y } = line.pointAt(at);
       // Looking a little to each side also softens the corners.
-      const a = line.getPointAtLength(Math.max(0, at - 2));
-      const b = line.getPointAtLength(Math.min(lengths[n], at + 2));
+      const a = line.pointAt(Math.max(0, at - 2));
+      const b = line.pointAt(Math.min(lengths[n], at + 2));
       const far = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       return Array.from({ length: RING }, (_, i) => {
         const turn = (i / RING) * Math.PI * 2;
@@ -213,6 +297,7 @@ new ResizeObserver(() => {
   canvas.width = canvas.height = Math.round(size * sharp);
   pen.setTransform(sharp, 0, 0, sharp, 0, 0);
   draw(performance.now());
+  canvas.parentElement.classList.add("ready");
 }).observe(canvas);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;

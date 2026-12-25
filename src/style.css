@@ -63,6 +63,14 @@ h3 {
 a {
   color: inherit;
 }
+/* Everything that can be pressed answers to the touch. The square flash that
+   phones draw by themselves is off. */
+a,
+button,
+label,
+canvas {
+  -webkit-tap-highlight-color: transparent;
+}
 :focus-visible,
 input:focus-visible + .turn .side {
   outline: 3px solid var(--teal);
@@ -125,8 +133,9 @@ h1 span,
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
-.hero nav a:hover {
+.hero nav a:is(:hover, :active) {
   color: var(--mint);
 }
 .hero nav .name {
@@ -170,11 +179,44 @@ h1 {
   display: grid;
   justify-items: center;
 }
+.maker > * {
+  grid-area: 1 / 1;
+}
+.still {
+  width: 100%;
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.4;
+  pointer-events: none;
+  animation: glow 1.4s ease-in-out infinite alternate;
+  transition: opacity 0.5s ease;
+}
+@keyframes glow {
+  from {
+    opacity: 0.18;
+  }
+}
+.ready .still {
+  animation: none;
+  opacity: 0;
+}
 canvas {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.ready canvas {
+  opacity: 1;
+}
+canvas,
+.still {
   display: block;
   width: 100%;
   max-width: clamp(240px, 100svh - 160px, 480px);
   aspect-ratio: 1;
+}
+canvas {
   cursor: pointer;
   touch-action: pan-y;
 }
@@ -253,10 +295,25 @@ section {
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s;
+  transition:
+    transform 0.18s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.btn:hover {
-  background: #005c52;
+.btn:is(:active, .pressed) {
+  transform: scale(0.95);
+}
+.btn.plain {
+  background: #ffffff;
+  color: var(--teal);
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: #005c52;
+    color: #ffffff;
+    box-shadow: 0 8px 20px #0075684d;
+  }
 }
 .phones {
   position: relative;
@@ -407,6 +464,24 @@ section {
   position: absolute;
   opacity: 0;
 }
+.person {
+  transition: transform 0.18s ease;
+}
+.person:is(:active, .pressed) {
+  transform: scale(0.98);
+}
+/* The word follows what the person has in hand: a finger or a mouse. */
+.click {
+  display: none;
+}
+@media (hover: hover) {
+  .click {
+    display: inline;
+  }
+  .touch {
+    display: none;
+  }
+}
 .turn {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -512,8 +587,15 @@ section {
   font-size: 18px;
   color: #3f5f5c;
 }
+.copies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
 .support .btn {
   min-width: 230px;
+  margin-top: 0;
   border: 0;
   font: inherit;
   font-weight: 600;
@@ -525,8 +607,6 @@ section {
 .support .key b {
   font-weight: 600;
   color: var(--ink);
-  overflow-wrap: anywhere;
-  user-select: all;
 }
 .support figure {
   margin: 0;
@@ -561,17 +641,18 @@ footer {
   font-size: 15px;
   color: var(--muted);
 }
-.foot .name {
-  margin-right: auto;
-  color: var(--ink);
-}
 .foot a {
   padding: 6px 0;
+  color: var(--ink);
+  font-weight: 600;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
-.foot a:hover {
+.foot a:is(:hover, :active) {
   color: var(--teal);
-  text-decoration: underline;
+}
+.foot .name {
+  margin-right: auto;
 }
 
 @media (max-width: 940px) {
@@ -613,7 +694,8 @@ footer {
     margin-top: 14px;
     margin-inline: auto;
   }
-  canvas {
+  canvas,
+  .still {
     max-width: clamp(180px, 34svh, 290px);
   }
   section {
@@ -755,6 +837,10 @@ footer {
   }
   .support .key {
     font-size: 13px;
+  }
+  .copies {
+    gap: 8px;
+    margin-top: 16px;
   }
   .support .btn {
     width: 100%;

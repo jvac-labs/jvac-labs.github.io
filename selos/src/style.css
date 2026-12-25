@@ -7,6 +7,7 @@
   --muted: #6b6b85;
   --border: #e3e3ef;
   --primary: #007568;
+  --primary-strong: #005c52;
   --on-primary: #ffffff;
   --primary-tint: #e2f4f2;
   --warning: #8f5b00;
@@ -24,6 +25,7 @@
     --muted: #9a9cb0;
     --border: #2c303a;
     --primary: #1fb5a3;
+    --primary-strong: #35cdbb;
     --on-primary: #0f1115;
     --primary-tint: #16302d;
     --warning: #f2b84b;
@@ -38,6 +40,7 @@
   box-sizing: border-box;
 }
 html {
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--primary) var(--bg);
 }
@@ -57,6 +60,54 @@ body {
 }
 a {
   color: inherit;
+}
+/* Everything that can be pressed answers to the touch. The square flash that
+   phones draw by themselves is off. */
+a,
+button,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.btn-primary,
+.icon-btn,
+.langs button,
+.chip,
+.fact {
+  transition:
+    transform 0.18s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn-primary:is(:active, .pressed),
+.chip:is(:active, .pressed),
+.langs button:is(:active, .pressed) {
+  transform: scale(0.95);
+}
+.icon-btn:is(:active, .pressed):not(:disabled) {
+  transform: scale(0.88);
+}
+.fact:is(:active, .pressed) {
+  transform: scale(0.98);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--primary-strong);
+    box-shadow: 0 8px 20px rgba(0, 117, 104, 0.28);
+  }
+  .icon-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .langs button:hover,
+  .chip:hover {
+    border-color: var(--primary);
+  }
 }
 .wrap {
   max-width: 1080px;
@@ -184,6 +235,18 @@ h1 em {
   padding: 22px;
   box-shadow: 0 20px 50px rgba(27, 27, 58, 0.08);
 }
+.gen {
+  scroll-margin-top: 16px;
+}
+.gen.called {
+  animation: called 0.9s ease;
+}
+@keyframes called {
+  35% {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 5px var(--primary-tint);
+  }
+}
 .pw-box {
   height: 64px;
   display: flex;
@@ -255,6 +318,20 @@ h1 em {
   width: 22px;
   height: 22px;
 }
+.icon-btn.spin svg {
+  animation: spin 0.5s ease;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Open eye: the password shows. Crossed out: hidden. */
+.icon-btn[aria-pressed="false"] .slash,
+.icon-btn:not(.done) .copy-done,
+.icon-btn.done .copy-idle {
+  display: none;
+}
 .len {
   display: flex;
   justify-content: space-between;
@@ -272,9 +349,56 @@ h1 em {
   padding: 2px 0;
 }
 input[type="range"] {
+  --track: linear-gradient(var(--primary), var(--primary)) 0 / var(--fill, 0%)
+    100% no-repeat var(--border);
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
-  accent-color: var(--primary);
-  margin: 10px 0 4px;
+  height: 32px;
+  margin: 6px 0 0;
+  background: none;
+  cursor: pointer;
+}
+input[type="range"]:focus-visible {
+  outline: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+}
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.2s ease;
+}
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.2s ease;
+}
+input[type="range"]:is(:hover, :active, :focus-visible)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 8px var(--primary-tint);
+}
+input[type="range"]:is(:hover, :active, :focus-visible)::-moz-range-thumb {
+  box-shadow: 0 0 0 8px var(--primary-tint);
 }
 .chips {
   display: grid;
@@ -303,6 +427,12 @@ input[type="range"] {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
+}
+.chip .mark::before {
+  content: "+";
+}
+.chip[aria-checked="true"] .mark::before {
+  content: "✓";
 }
 .chip .chip-name {
   font:
@@ -460,6 +590,10 @@ h2 {
   font-size: 15px;
 }
 
+.dots {
+  display: none;
+}
+
 .story {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -500,9 +634,12 @@ h2 {
   margin: 0;
   font-size: 17px;
   visibility: hidden;
+  opacity: 0;
 }
 .fact-stack p.on {
   visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s ease;
 }
 .fact small {
   display: block;
@@ -622,13 +759,20 @@ footer {
 .foot a:not(.brand) {
   display: block;
   padding: 6px 0;
-  color: var(--muted);
+  color: var(--text);
   font-size: 15px;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
-.foot a:not(.brand):hover {
+.foot-end a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.foot a:not(.brand):is(:hover, :active),
+.foot-end a:is(:hover, :active) {
   color: var(--primary);
-  text-decoration: underline;
 }
 .foot-end {
   display: flex;
@@ -687,9 +831,52 @@ footer {
   .final img {
     margin-top: 62px;
   }
+  /* One beside the other, sliding to the side, with the next one peeking. */
   .shots {
-    grid-template-columns: 1fr;
-    gap: 40px;
+    display: flex;
+    gap: 16px;
+    margin-inline: -20px;
+    padding: 0 max(20px, 50% - 130px) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .shots::-webkit-scrollbar {
+    display: none;
+  }
+  .shot {
+    flex: 0 0 min(260px, 76vw);
+    scroll-snap-align: center;
+  }
+  .dots {
+    display: flex;
+    justify-content: center;
+  }
+  .dots button {
+    padding: 10px 5px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .dots button::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--muted);
+    opacity: 0.5;
+    transition:
+      width 0.25s ease,
+      background-color 0.25s ease,
+      opacity 0.25s ease;
+  }
+  .dots button[aria-current="true"]::before {
+    width: 24px;
+    background: var(--primary);
+    opacity: 1;
   }
   .support {
     padding: 28px 22px;
@@ -796,6 +983,7 @@ footer {
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: transform 0.35s ease;
+    pointer-events: none; /* The tap goes to the card, below it. */
   }
   .feature.open .arrow {
     transform: rotate(180deg);
@@ -805,14 +993,29 @@ footer {
     align-items: flex-start;
   }
 }
-@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
-  .feature,
-  .feature .fold,
-  .feature .arrow {
-    transition: none;
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .shots {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 @media (max-width: 420px) {
+  /* Three buttons do not fit beside the strength: they get their own line. */
+  .pw-actions {
+    flex-wrap: wrap;
+  }
+  .strength {
+    flex-basis: 100%;
+  }
+  .icon-btn {
+    flex: 1;
+  }
   .langs button {
     padding: 6px 9px;
   }

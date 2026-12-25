@@ -29,7 +29,7 @@
     <!-- For now, the name as in the opening: the logo is still to be drawn. -->
     <link rel="icon" type="image/png" href="src/icon.png?v=fbbf3bd3" />
     <link rel="apple-touch-icon" href="src/icon-phone.png?v=d8d4a610" />
-    <link rel="stylesheet" href="src/style.css?v=20d7b112" />
+    <link rel="stylesheet" href="src/style.css?v=533ef474" />
   </head>
   <body>
     <header class="hero" id="topo">
@@ -50,6 +50,27 @@
           </p>
         </div>
         <div class="maker">
+          <!-- The same lamp, still: it shows until the mesh is ready. -->
+          <svg class="still" viewBox="-18 -18 236 236" aria-hidden="true">
+            <defs>
+              <linearGradient
+                id="glow"
+                gradientUnits="userSpaceOnUse"
+                x1="20"
+                y1="200"
+                x2="180"
+                y2="10"
+              >
+                <stop stop-color="#4a60c0" />
+                <stop offset="0.5" stop-color="#4cbfc8" />
+                <stop offset="1" stop-color="#e6fff8" />
+              </linearGradient>
+            </defs>
+            <path
+              stroke="url(#glow)"
+              d="M100 18A56 56 0 0 0 66 119C75 127 78 134 78 144H122C122 134 125 127 134 119A56 56 0 0 0 100 18ZM80 162H120M88 180H112M84 88L100 104 116 88M100 104V142"
+            />
+          </svg>
           <canvas
             id="malha"
             role="img"
@@ -88,30 +109,25 @@
           <div>
             <h2>Apoie a JVAC Labs</h2>
             <p>
-              A JVAC Labs é uma iniciativa independente dedicada ao
-              desenvolvimento de aplicativos. Sua contribuição ajuda a manter
-              nossos projetos ativos e viabilizar novas ideias.
+              Somos uma iniciativa independente. Seu Pix, de qualquer valor,
+              mantém nossos aplicativos e ajuda a criar os próximos.
             </p>
-            <p>
-              Se deseja apoiar nosso trabalho, você pode contribuir via Pix com
-              qualquer valor. A contribuição é voluntária e não interfere no
-              acesso aos aplicativos.
-            </p>
-            <p>
-              Quer aparecer no mural de apoiadores que vamos criar para
-              agradecer? Escreva na descrição do Pix o seu nome e o que apoia,
-              como “Ana, apoio o Selos” ou “Ana, apoio a JVAC Labs”. Sem isso,
-              seu nome não será publicado.
-            </p>
-            <button class="btn" id="copiar" type="button" aria-live="polite">
-              Copiar código Pix
-            </button>
+            <p>É voluntário e não muda o acesso aos aplicativos.</p>
+            <div class="copies" id="copiar" aria-live="polite">
+              <button class="btn" type="button" data-copy="code">
+                Copiar código Pix
+              </button>
+              <button class="btn plain" type="button" data-copy="key">
+                Copiar chave aleatória
+              </button>
+            </div>
             <p class="key">
-              Ou use a chave aleatória:
-              <b>2c1999ea-758a-4088-9e42-29692dfe872e</b>
+              No banco aparece o nome de um dos responsáveis pela JVAC Labs.
             </p>
             <p class="key">
-              O destinatário do Pix é um dos responsáveis pela JVAC Labs.
+              <b>Quer seu nome no mural de apoiadores que vamos criar?</b>
+              Escreva na descrição do Pix: “Ana, apoio o Selos”. Sem isso, ele
+              não será publicado.
             </p>
           </div>
           <figure>
@@ -129,7 +145,9 @@
 
     <footer id="contato">
       <div class="foot">
-        <p class="name">J<span>V</span>AC Labs</p>
+        <a class="name" href="#topo" aria-label="JVAC Labs, voltar ao início"
+          >J<span>V</span>AC Labs</a
+        >
         <a href="selos/index.html">Selos</a>
         <a href="mailto:jvaclabs@gmail.com">jvaclabs@gmail.com</a>
         <p>© 2026 JVAC Labs</p>
@@ -138,10 +156,10 @@
     <script src="src/data/agents.js?v=15c9abb6"></script>
     <script src="src/data/projects.js?v=468a6c0a"></script>
     <script src="src/components/safe.js?v=36ff9de2"></script>
-    <script src="src/components/agentCard.js?v=be4a5e30"></script>
+    <script src="src/components/agentCard.js?v=91c8502f"></script>
     <script src="src/components/projectCard.js?v=6a53dd2c"></script>
-    <script src="src/main.js?v=e568cd65"></script>
-    <script src="src/support.js?v=3912c0d6"></script>
-    <script src="src/mesh.js?v=8d4fdc5b"></script>
+    <script src="src/main.js?v=3bca291c"></script>
+    <script src="src/support.js?v=37104a93"></script>
+    <script src="src/mesh.js?v=cf975f1d"></script>
   </body>
 </html>

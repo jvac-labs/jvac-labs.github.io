@@ -70,29 +70,6 @@ body > .wrap > nav {
   gap: 12px;
   padding: 18px 0;
 }
-/* Back to the page of JVAC Labs. */
-.labs {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 8px 4px 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.labs:hover {
-  color: var(--primary);
-}
-.labs svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .brand {
   display: flex;
   align-items: center;

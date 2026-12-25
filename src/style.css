@@ -589,18 +589,20 @@ footer {
   }
 }
 @media (max-width: 760px) {
-  /* As tall as what is in it, so the creations already show below. */
+  /* Almost the whole screen: the title of the creations shows below. */
   .hero {
-    min-height: 0;
+    min-height: 90vh;
+    min-height: 90svh;
   }
   .hero nav {
     padding-block: 14px;
   }
   .opening {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding-top: 20px;
-    padding-bottom: 56px;
+    align-content: center;
+    gap: clamp(8px, 3svh, 28px);
+    padding-top: 32px;
+    padding-bottom: 72px;
     text-align: center;
   }
   /* The drawing comes before the name. */
@@ -612,7 +614,7 @@ footer {
     margin-inline: auto;
   }
   canvas {
-    max-width: 190px;
+    max-width: clamp(180px, 34svh, 290px);
   }
   section {
     padding-top: 40px;

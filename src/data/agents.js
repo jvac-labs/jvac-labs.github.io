@@ -24,7 +24,7 @@ const AGENTS = [
       "Desenha as telas e escolhe cores e palavras, para tudo ser fácil de usar.",
     facts: {
       Nome: HIDDEN,
-      Codinome: "Eddie, Raio de Girassol",
+      Codinome: "Eddie",
       Origem: "Cidade Mineral",
       Poder: "Detecção instantânea de desalinhamento",
       Fraqueza: "Exposição a terminal e linha de comandos",

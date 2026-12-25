@@ -1,0 +1,710 @@
+/* Page of Selos. */
+/* Same palette as the app (mobile/src/theme.js), WCAG AA contrast. */
+:root {
+  --bg: #f3f3ff;
+  --card: #ffffff;
+  --text: #1b1b3a;
+  --muted: #6b6b85;
+  --border: #e3e3ef;
+  --primary: #007568;
+  --on-primary: #ffffff;
+  --primary-tint: #e2f4f2;
+  --warning: #8f5b00;
+  --frame: #1b1b3a;
+  --weak: #c0392b;
+  --fair: #a65a00;
+  --good: #3a7d2c;
+  --strong: #1e6b45;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --text: #ecedf3;
+    --muted: #9a9cb0;
+    --border: #2c303a;
+    --primary: #1fb5a3;
+    --on-primary: #0f1115;
+    --primary-tint: #16302d;
+    --warning: #f2b84b;
+    --frame: #3a3f4c;
+    --weak: #f06a5a;
+    --fair: #f2b84b;
+    --good: #8bd3a0;
+    --strong: #4cc38a;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--bg);
+}
+body {
+  margin: 0;
+  font-size: 16px;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a {
+  color: inherit;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+body > .wrap > nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+}
+.langs {
+  display: flex;
+  gap: 6px;
+}
+.langs button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.langs button[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 40px 0 72px;
+}
+h1,
+h2,
+.brand {
+  font-family: "SelosTitulos", Georgia, serif;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+h1 em {
+  font-style: normal;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.lead {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 520px;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-soon {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+.btn-soon small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1;
+}
+.btn-soon span {
+  line-height: 1.15;
+}
+
+/* Web generator. Fixed sizes: the password box always has room for 2 lines
+   (32 characters fit), the warning uses the same box, and the strength
+   label keeps its line, so nothing below moves when the password changes. */
+.gen {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(27, 27, 58, 0.08);
+}
+.pw-box {
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+.pw {
+  width: 100%;
+  font:
+    600 20px/27px "JetBrains Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.5px;
+  word-break: break-all;
+}
+.pw.problem {
+  font:
+    400 15px/21px "Inter",
+    system-ui,
+    sans-serif;
+  color: var(--warning);
+  word-break: normal;
+}
+.pw-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.strength {
+  flex: 1;
+  min-width: 0;
+}
+.meter {
+  display: flex;
+  gap: 4px;
+}
+.meter i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  transition: background 0.2s;
+}
+.meter-label {
+  height: 18px;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  border: 0;
+  background: var(--primary-tint);
+  color: var(--primary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.len {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-weight: 600;
+}
+.len output {
+  width: 44px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-tint);
+  border-radius: 10px;
+  padding: 2px 0;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  margin: 10px 0 4px;
+}
+.chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font:
+    700 15px ui-monospace,
+    Consolas,
+    monospace;
+  white-space: nowrap;
+}
+.chip[aria-checked="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.chip .chip-name {
+  font:
+    600 13px system-ui,
+    sans-serif;
+  margin-left: auto;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.upsell {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--primary-tint);
+  font-size: 14px;
+}
+.upsell strong {
+  color: var(--primary);
+}
+
+section {
+  padding: 64px 0;
+}
+h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.sub {
+  color: var(--muted);
+  margin: 0 0 32px;
+  font-size: 17px;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.feature {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  position: relative;
+}
+.feature .ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+.feature .ico svg {
+  width: 22px;
+  height: 22px;
+}
+.feature h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #7a5200;
+  background: #fcebc4;
+  border-radius: 6px;
+  padding: 2px 6px;
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+
+/* Screenshots of the app. Drop the images in landing/img/ with these names;
+   until then each phone shows a placeholder with the screen's name. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.shot {
+  margin: 0;
+  text-align: center;
+}
+.phone {
+  max-width: 260px;
+  margin: 0 auto;
+  border-radius: 36px;
+  padding: 10px;
+  background: var(--frame);
+  box-shadow: 0 20px 50px rgba(27, 27, 58, 0.15);
+}
+/* The photos have no clock bar: the room above and below, in the colors of
+   the app, keeps what is on them away from the round corners. */
+.phone .screen {
+  position: relative;
+  min-height: 420px;
+  padding: 26px 0 12px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(#f3f3ff 50%, #ffffff 50%);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.phone .screen::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--frame);
+}
+.phone img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.shot figcaption {
+  margin-top: 14px;
+  font-weight: 700;
+}
+.shot figcaption span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.story p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0 0 14px;
+}
+.fact {
+  background: var(--primary-tint);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  width: 100%;
+}
+.fact b {
+  display: block;
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+/* Every fact sits in the same grid cell; only the current one is visible,
+   so the card is always as tall as the longest fact. */
+.fact-stack {
+  display: grid;
+}
+.fact-stack p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 17px;
+  visibility: hidden;
+}
+.fact-stack p.on {
+  visibility: visible;
+}
+.fact small {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.support {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 40px;
+}
+.support p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0;
+}
+.support .support-note {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.support-options {
+  display: grid;
+  gap: 10px;
+}
+.support-options .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+/* Closing card: a letter shut with the Selos seal. Cream paper by day and
+   graphite by night. The flap is drawn with two triangles; the darker one,
+   behind, makes the fold line. */
+.final {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 0 24px 48px;
+  border-radius: 28px;
+  --text: #3a2e1e;
+  --muted: #5c4a32;
+  --card: #fdf7e9;
+  --fold: #f7eeda;
+  --border: #e2d5b8;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  .final {
+    --text: #ecedf3;
+    --muted: #b4b6c6;
+    --card: #262a34;
+    --fold: #2e3340;
+    --border: #454b5a;
+  }
+}
+.final .flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 150px;
+  background: var(--border);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.final .flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fold);
+  clip-path: polygon(0 0, 100% 0, 50% calc(100% - 2px));
+}
+.final img {
+  position: relative;
+  display: block;
+  width: 116px;
+  height: 116px;
+  margin: 84px auto 20px;
+}
+.final p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0 0 24px;
+}
+.final .ctas {
+  justify-content: center;
+}
+.final .btn-soon {
+  text-align: left;
+}
+
+footer {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+.foot {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 32px;
+  padding: 44px 0 32px;
+}
+.foot p {
+  margin: 12px 0 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+.foot h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.foot a:not(.brand) {
+  display: block;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+.foot a:not(.brand):hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  transition: 0.25s;
+  background: var(--text);
+  color: var(--bg);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 820px) {
+  .story,
+  .support {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot > :first-child {
+    grid-column: 1 / -1;
+  }
+  .final .flap {
+    height: 120px;
+  }
+  .final img {
+    margin-top: 62px;
+  }
+  .shots {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .support {
+    padding: 28px 22px;
+  }
+  section {
+    padding: 44px 0;
+  }
+}
+@media (max-width: 600px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .langs button {
+    padding: 6px 9px;
+  }
+  /* Narrow phones: the chip shows only a-z / A-Z..., like in the app. */
+  .chip .chip-name {
+    display: none;
+  }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Opens with a double click, so the scripts are plain ones, not modules, and
+     their order matters. The agents and the projects are lists in src/data.
+     montar.js changes ../selos/landing into selos when it
+     builds what is published. -->
+    <!-- The page may only load its own files and can't send anything anywhere. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0C1024" />
+    <title>JVAC Labs</title>
+    <meta
+      name="description"
+      content="Criatividade aleatória com um propósito real: ajudar você. A primeira criação da JVAC Labs é o Selos, um gerador e cofre de senhas."
+    />
+    <meta property="og:title" content="JVAC Labs" />
+    <meta
+      property="og:description"
+      content="Ideias criativas e aleatórias, mas com um propósito real: ajudar você."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jvaclabs.com.br/" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header class="hero" id="topo">
+      <div class="light" aria-hidden="true"><i></i></div>
+      <nav>
+        <a class="name" href="#topo" aria-label="JVAC Labs"
+          >J<span>V</span>AC Labs</a
+        >
+        <a href="#criacoes">Criações</a><a href="#quem">Quem faz</a
+        ><a href="#apoie">Apoie</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="opening">
+        <div>
+          <h1>J<span>V</span>AC Labs</h1>
+          <p class="lead">
+            Ideias criativas e aleatórias, mas com um propósito real: ajudar
+            você.
+          </p>
+        </div>
+        <div class="maker">
+          <canvas
+            id="malha"
+            role="img"
+            aria-label="Uma malha de pontos que forma uma lâmpada, um lápis, um código, um frasco e um celular"
+          ></canvas>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="criacoes">
+        <h2>Nossas criações</h2>
+        <div class="works" id="projetos">
+          <article class="next">
+            <div class="secret" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="frost"></div>
+            <div class="about">
+              <h3>A próxima</h3>
+              <p>Já está no laboratório. Ainda não dá para mostrar.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="quem">
+        <h2>Quem faz</h2>
+        <p class="intro">
+          Uma dupla de heróis em missão conjunta: do rascunho até o aplicativo
+          no seu celular.
+        </p>
+        <div class="people" id="agentes"></div>
+      </section>
+
+      <section id="apoie">
+        <div class="support">
+          <div>
+            <h2>Apoie a JVAC Labs</h2>
+            <p>
+              A JVAC Labs é uma iniciativa independente dedicada ao
+              desenvolvimento de aplicativos. Sua contribuição ajuda a manter
+              nossos projetos ativos e viabilizar novas ideias.
+            </p>
+            <p>
+              Se deseja apoiar nosso trabalho, você pode contribuir via Pix com
+              qualquer valor. A contribuição é voluntária e não interfere no
+              acesso aos aplicativos.
+            </p>
+            <p>
+              Quer aparecer no mural de apoiadores que vamos criar para
+              agradecer? Escreva na descrição do Pix o seu nome e o que apoia,
+              como “Ana, apoio o Selos” ou “Ana, apoio a JVAC Labs”. Sem isso,
+              seu nome não será publicado.
+            </p>
+            <button class="btn" id="copiar" type="button" aria-live="polite">
+              Copiar código Pix
+            </button>
+            <p class="key">
+              Ou use a chave aleatória:
+              <b>2c1999ea-758a-4088-9e42-29692dfe872e</b>
+            </p>
+            <p class="key">
+              O destinatário do Pix é um dos responsáveis pela JVAC Labs.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="src/pix.svg"
+              alt="QR Code do Pix da JVAC Labs"
+              width="240"
+              height="240"
+            />
+            <figcaption>Aponte a câmera no app do seu banco</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contato">
+      <div class="foot">
+        <p class="name">J<span>V</span>AC Labs</p>
+        <a href="selos/index.html">Selos</a>
+        <a href="mailto:jvaclabs@gmail.com">jvaclabs@gmail.com</a>
+        <p>© 2026 JVAC Labs</p>
+      </div>
+    </footer>
+    <script src="src/data/agents.js"></script>
+    <script src="src/data/projects.js"></script>
+    <script src="src/components/safe.js"></script>
+    <script src="src/components/agentCard.js"></script>
+    <script src="src/components/projectCard.js"></script>
+    <script src="src/main.js"></script>
+    <script src="src/support.js"></script>
+    <script src="src/mesh.js"></script>
+  </body>
+</html>

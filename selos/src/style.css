@@ -259,8 +259,16 @@ h1 em {
     ui-monospace,
     Consolas,
     monospace;
-  letter-spacing: 0.5px;
   word-break: break-all;
+}
+.pw.fresh {
+  animation: fresh 0.3s ease;
+}
+@keyframes fresh {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 .pw.problem {
   font:
@@ -317,6 +325,16 @@ h1 em {
 .icon-btn svg {
   width: 22px;
   height: 22px;
+}
+.icon-btn.nudge {
+  animation: nudge 0.5s ease 2;
+}
+@keyframes nudge {
+  50% {
+    transform: scale(1.12);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
 }
 .icon-btn.spin svg {
   animation: spin 0.5s ease;

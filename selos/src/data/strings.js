@@ -6,6 +6,11 @@ const STRINGS = {
     heroLead:
       "Gere uma senha agora mesmo, grátis. No app Selos, você ainda guarda suas senhas num cofre trancado pela sua digital.",
     ctaTry: "Gerar uma senha",
+    ctaMeet: "Conhecer o app",
+    // What the app can make of the words in the card "word". Never a real one.
+    example: "G!rassolNaJan3la",
+    exampleNote: "Exemplo: gere a sua",
+    exampleOnly: "É só um exemplo. Gere a sua.",
     soon: "Em breve no",
     regen: "Gerar outra senha",
     copy: "Copiar senha",
@@ -84,8 +89,8 @@ const STRINGS = {
       [
         "word",
         "Use uma palavra",
-        "“sol” pode virar “S0l#x7”.",
-        "Escolha uma palavra e o Selos disfarça e embaralha. Por exemplo, sol pode virar S0l#x7.",
+        "“girassol na janela” pode virar “G!rassolNaJan3la”.",
+        "Escolha uma palavra ou frase curta e o Selos disfarça. Por exemplo, “girassol na janela” pode virar “G!rassolNaJan3la”.",
         true,
       ],
       [
@@ -162,6 +167,11 @@ const STRINGS = {
     heroLead:
       "Generate a password right now, for free. In the Selos app, you also keep your passwords in a vault locked by your fingerprint.",
     ctaTry: "Generate a password",
+    ctaMeet: "See the app",
+    // What the app can make of the words in the card "word". Never a real one.
+    example: "$unsh1neMornings",
+    exampleNote: "Example: make yours",
+    exampleOnly: "This is just an example. Make yours.",
     soon: "Coming soon on",
     regen: "Generate another password",
     copy: "Copy password",
@@ -245,8 +255,8 @@ const STRINGS = {
       [
         "word",
         "Use a word",
-        "“sun” can become “5uN#x7”.",
-        "Pick a word and Selos disguises and shuffles it. For example, sun can become 5uN#x7.",
+        "“sunshine mornings” can become “$unsh1neMornings”.",
+        "Pick a word or a short phrase and Selos disguises it. For example, “sunshine mornings” can become “$unsh1neMornings”.",
         true,
       ],
       [
@@ -322,6 +332,11 @@ const STRINGS = {
     heroLead:
       "Genera una contraseña ahora mismo, gratis. En la app Selos, además guardas tus contraseñas en una bóveda cerrada con tu huella.",
     ctaTry: "Generar una contraseña",
+    ctaMeet: "Conocer la app",
+    // What the app can make of the words in the card "word". Never a real one.
+    example: "G!rasolDelJard1n",
+    exampleNote: "Ejemplo: genera la tuya",
+    exampleOnly: "Es solo un ejemplo. Genera la tuya.",
     soon: "Muy pronto en",
     regen: "Generar otra contraseña",
     copy: "Copiar contraseña",
@@ -405,8 +420,8 @@ const STRINGS = {
       [
         "word",
         "Usa una palabra",
-        "“sol” puede ser “S0l#x7”.",
-        "Elige una palabra y Selos la disfraza y la mezcla. Por ejemplo, sol puede convertirse en S0l#x7.",
+        "“girasol del jardin” puede ser “G!rasolDelJard1n”.",
+        "Elige una palabra o frase corta y Selos la disfraza. Por ejemplo, “girasol del jardin” puede convertirse en “G!rasolDelJard1n”.",
         true,
       ],
       [

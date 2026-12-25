@@ -66,19 +66,42 @@ const state = {
   lang: STRINGS[browserLang] ? browserLang : "en",
   enabled: { lowercase: true, uppercase: true, digits: true, special: true },
   fact: Math.floor(Math.random() * 6),
-  hidden: false,
+  hidden: true, // As in the app: only the eye shows it.
+  example: true, // Until the person makes the first one.
 };
 const s = () => STRINGS[state.lang];
 let password = "";
+
+// Plays a short animation of the style sheet again, even if it is still running.
+const play = (el, name) => {
+  el.classList.remove(name);
+  void el.offsetWidth;
+  el.classList.add(name);
+};
+
+// Long passwords get smaller letters to stay in one line. When they would be too
+// small to read, they go back to the full size, in two lines of the same length.
+const LETTER = 0.6; // width of a letter, for each px of its height
+const fitPassword = () => {
+  const { length } = password;
+  const width = $("pw").parentElement.clientWidth;
+  const size = Math.min(20, Math.floor((width / length / LETTER) * 10) / 10);
+  const oneLine = size >= 14;
+  $("pw").style.fontSize = `${oneLine ? size : 20}px`;
+  $("pw").style.maxWidth = oneLine ? "" : `${Math.ceil(length / 2) + 0.5}ch`;
+};
+addEventListener("resize", () => password && fitPassword());
 
 // Hidden, it keeps its size: one dot for each character.
 const showPassword = () => {
   $("pw").textContent = state.hidden ? "•".repeat(password.length) : password;
   $("hide").setAttribute("aria-pressed", state.hidden);
   $("hide").setAttribute("aria-label", state.hidden ? s().show : s().hide);
+  fitPassword();
 };
 
-const render = () => {
+// Shows the password there is, or makes another one first.
+const render = ({ fresh = true } = {}) => {
   const length = +$("length").value;
   const types = Object.keys(SETS).filter((t) => state.enabled[t]);
   $("lenOut").textContent = length;
@@ -91,6 +114,7 @@ const render = () => {
   if (!types.length) {
     // The warning takes the password's place; the box keeps its size.
     showPassword();
+    $("pw").style.fontSize = $("pw").style.maxWidth = "";
     $("pw").textContent = s().noType;
     $("pw").classList.add("problem");
     $("meterLabel").textContent = "";
@@ -98,8 +122,18 @@ const render = () => {
     return;
   }
   $("pw").classList.remove("problem");
-  password = generate(length, types);
+  if (fresh) {
+    state.example = false;
+    password = generate(length, types);
+    play($("pw"), "fresh");
+  } else if (state.example) password = s().example;
   showPassword();
+  if (state.example) {
+    // Everybody gets the same example, so it is not strong at all.
+    $("meterLabel").textContent = s().exampleNote;
+    $("meterLabel").style.color = "";
+    return;
+  }
   const bits =
     length * Math.log2(types.reduce((n, t) => n + SETS[t].length, 0));
   const index = LEVELS.reduce(
@@ -263,7 +297,7 @@ const applyLanguage = () => {
   $("factStack").innerHTML = strings.facts.map((f) => `<p>${f}</p>`).join("");
   showFact();
   renderChips();
-  render();
+  render({ fresh: false });
 };
 
 let toastTimer;
@@ -274,13 +308,7 @@ const toast = (text) => {
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 1800);
 };
 
-$("length").oninput = render;
-// Plays a short animation of the style sheet again, even if it is still running.
-const play = (el, name) => {
-  el.classList.remove(name);
-  void el.offsetWidth;
-  el.classList.add(name);
-};
+$("length").oninput = () => render();
 $("regen").onclick = () => {
   play($("regen"), "spin");
   render();
@@ -289,16 +317,20 @@ $("hide").onclick = () => {
   state.hidden = !state.hidden;
   showPassword();
 };
-// "Generate a password" goes to the generator, already with a new one.
-document.querySelectorAll('a[href="#gerador"]').forEach((link) =>
-  link.addEventListener("click", () => {
-    render();
-    play($("gerador"), "called");
-  }),
-);
+// "Generate a password" goes to the generator, which lights up for a moment.
+document
+  .querySelectorAll('a[href="#gerador"]')
+  .forEach((link) =>
+    link.addEventListener("click", () => play($("gerador"), "called")),
+  );
 let copyTimer;
 $("copy").onclick = async () => {
   if (!Object.values(state.enabled).some(Boolean)) return;
+  if (state.example) {
+    toast(s().exampleOnly);
+    play($("regen"), "nudge");
+    return;
+  }
   await navigator.clipboard.writeText(password);
   toast(s().copied);
   $("copy").classList.add("done");

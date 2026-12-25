@@ -70,6 +70,29 @@ body > .wrap > nav {
   gap: 12px;
   padding: 18px 0;
 }
+/* Back to the page of JVAC Labs. */
+.labs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 4px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.labs:hover {
+  color: var(--primary);
+}
+.labs svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -347,19 +370,15 @@ h2 {
   font-size: 17px;
 }
 .features {
-  --gap: 16px;
-  display: flex;
-  gap: var(--gap);
-}
-.features .column {
-  flex: 1 1 0;
-  min-width: 0;
   display: grid;
-  gap: var(--gap);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.more-title {
+  margin-top: 56px;
 }
 .feature {
   box-sizing: border-box;
-  min-height: var(--card-height, 0);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -389,54 +408,6 @@ h2 {
   color: var(--muted);
   font-size: 15px;
 }
-/* Each card opens in place: the main idea gives way to the whole text. */
-.feature summary {
-  list-style: none;
-  cursor: pointer;
-}
-.feature summary::-webkit-details-marker {
-  display: none;
-}
-/* All of the card can be tapped. */
-.feature summary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-.feature summary:focus-visible {
-  outline: none;
-}
-.feature summary:focus-visible::after {
-  outline: 3px solid var(--primary);
-  outline-offset: 2px;
-}
-.feature .arrow {
-  position: absolute;
-  top: 20px;
-  right: 18px;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.2s;
-}
-.feature[open] .arrow {
-  transform: rotate(180deg);
-}
-.feature:hover .arrow,
-.feature[open] .arrow {
-  stroke: var(--primary);
-}
-.feature[open] {
-  border-color: var(--primary);
-}
-.feature[open] .brief {
-  display: none;
-}
 .tag {
   display: inline-block;
   font-size: 11px;
@@ -449,7 +420,7 @@ h2 {
   padding: 2px 6px;
   position: absolute;
   top: 22px;
-  right: 54px;
+  right: 22px;
 }
 
 /* Screenshots of the app. Drop the images in landing/img/ with these names;
@@ -719,6 +690,9 @@ footer {
   }
 }
 @media (max-width: 820px) {
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
   .story,
   .support {
     grid-template-columns: 1fr;
@@ -750,9 +724,21 @@ footer {
 @media (max-width: 600px) {
   /* Two by two, with smaller text. */
   .features {
-    --gap: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  .features .column {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .more-title {
+    margin-top: 40px;
   }
   .feature {
+    min-height: var(--card-height, 0);
+    transition: border-color 0.35s;
     padding: 14px;
     border-radius: 16px;
   }
@@ -776,13 +762,77 @@ footer {
     line-height: 1.4;
     overflow-wrap: break-word;
   }
-  /* The title of the section already says that this is the app. */
-  .feature .tag {
-    display: none;
+  .feature button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* All of the card can be tapped. */
+  .feature button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .feature button:focus-visible {
+    outline: none;
+  }
+  .feature button:focus-visible::after {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  /* The main idea folds while the whole text unfolds, at the same pace. */
+  .feature .fold {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.35s ease,
+      opacity 0.35s ease,
+      visibility 0.35s;
+  }
+  .feature .fold p {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .feature:not(.open) .whole,
+  .feature.open .brief {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .feature.open {
+    border-color: var(--primary);
   }
   .feature .arrow {
+    position: absolute;
     top: 14px;
     right: 10px;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s ease;
+  }
+  .feature.open .arrow {
+    transform: rotate(180deg);
+    stroke: var(--primary);
+  }
+  .measuring .features {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .feature,
+  .feature .fold,
+  .feature .arrow {
+    transition: none;
   }
 }
 @media (max-width: 420px) {

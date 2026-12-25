@@ -121,34 +121,61 @@ const showFact = () => {
   );
 };
 
-// The cards live in separate columns. When one opens, the cards of the other
-// columns share the extra height, so that all the columns end together.
-const twoColumns = matchMedia("(max-width: 820px)");
-const placeFeatures = () => {
-  const cards = [...document.querySelectorAll(".feature")].sort(
-    (a, b) => a.dataset.order - b.dataset.order,
-  );
-  const columns = Array.from({ length: twoColumns.matches ? 2 : 3 }, () => {
-    const column = document.createElement("div");
-    column.className = "column";
-    return column;
-  });
-  cards.forEach((card, i) => columns[i % columns.length].append(card));
-  $("features").replaceChildren(...columns);
+// Phones show the main idea of each card, and a tap opens the whole text. Wider
+// screens have room for the whole text, so there is nothing to open.
+const phone = matchMedia("(max-width: 600px)");
+const featureCard = ([icon, title, brief, text, appOnly], id) => {
+  const ico = `<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg></div>`;
+  if (!phone.matches) {
+    const tag = appOnly ? `<span class="tag">${s().onlyApp}</span>` : "";
+    return `<div class="feature">${ico}<h3>${title}${tag}</h3><p>${text}</p></div>`;
+  }
+  return `
+    <div class="feature">
+      ${ico}
+      <h3><button type="button" aria-expanded="false" aria-controls="${id}">${title}</button></h3>
+      <div class="fold brief"><p>${brief}</p></div>
+      <div class="fold whole" id="${id}"><p>${text}</p></div>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>`;
+};
+const renderFeatures = () => {
+  for (const id of ["features", "moreFeatures"]) {
+    const cards = s()[id].map((feature, i) => featureCard(feature, id + i));
+    // Two columns on phones. When a card opens, the cards of the other column
+    // share the extra height, so that both end together.
+    const column = (side) =>
+      `<div class="column">${cards.filter((_, i) => i % 2 === side).join("")}</div>`;
+    $(id).innerHTML = phone.matches ? column(0) + column(1) : cards.join("");
+  }
   levelFeatures();
 };
 // Closed cards all get the height of the tallest one, to keep the lines even.
 const levelFeatures = () => {
-  const box = $("features");
-  box.style.removeProperty("--card-height");
-  box.style.alignItems = "flex-start"; // Their own height, not the shared one.
-  const heights = [...box.querySelectorAll(".feature:not([open])")].map(
+  const section = $("recursos");
+  section.style.removeProperty("--card-height");
+  if (!phone.matches) return;
+  section.classList.add("measuring");
+  const heights = [...section.querySelectorAll(".feature:not(.open)")].map(
     (card) => card.getBoundingClientRect().height,
   );
-  box.style.setProperty("--card-height", `${Math.max(...heights)}px`);
-  box.style.alignItems = "";
+  section.classList.remove("measuring");
+  section.style.setProperty("--card-height", `${Math.max(...heights)}px`);
 };
-twoColumns.addEventListener("change", placeFeatures);
+$("recursos").addEventListener("click", (event) => {
+  const button = event.target.closest(".feature button");
+  if (!button) return;
+  const chosen = button.closest(".feature");
+  // One at a time.
+  $("recursos")
+    .querySelectorAll(".feature")
+    .forEach((card) => {
+      const open = card === chosen && !card.classList.contains("open");
+      card.classList.toggle("open", open);
+      card.querySelector("button").setAttribute("aria-expanded", open);
+    });
+});
+phone.addEventListener("change", renderFeatures);
 addEventListener("resize", levelFeatures);
 document.fonts.ready.then(levelFeatures);
 
@@ -174,21 +201,7 @@ const applyLanguage = () => {
     .forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.lang === state.lang),
     );
-  $("features").innerHTML = strings.features
-    .map(
-      ([icon, title, brief, text, appOnly], order) => `
-    <details class="feature" name="feature" data-order="${order}">
-      <summary>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg></div>
-      <h3>${title}${appOnly ? `<span class="tag">${strings.onlyApp}</span>` : ""}</h3>
-      <p class="brief">${brief}</p>
-      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <p>${text}</p>
-    </details>`,
-    )
-    .join("");
-  placeFeatures();
+  renderFeatures();
   // Screenshot files: img/generator-pt.png, img/vault-en.png... A missing file
   // shows the placeholder text instead.
   $("shots").innerHTML = SHOTS.map(

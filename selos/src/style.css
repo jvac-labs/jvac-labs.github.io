@@ -347,11 +347,19 @@ h2 {
   font-size: 17px;
 }
 .features {
+  --gap: 16px;
+  display: flex;
+  gap: var(--gap);
+}
+.features .column {
+  flex: 1 1 0;
+  min-width: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: var(--gap);
 }
 .feature {
+  box-sizing: border-box;
+  min-height: var(--card-height, 0);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -381,6 +389,54 @@ h2 {
   color: var(--muted);
   font-size: 15px;
 }
+/* Each card opens in place: the main idea gives way to the whole text. */
+.feature summary {
+  list-style: none;
+  cursor: pointer;
+}
+.feature summary::-webkit-details-marker {
+  display: none;
+}
+/* All of the card can be tapped. */
+.feature summary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.feature summary:focus-visible {
+  outline: none;
+}
+.feature summary:focus-visible::after {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.feature .arrow {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.feature[open] .arrow {
+  transform: rotate(180deg);
+}
+.feature:hover .arrow,
+.feature[open] .arrow {
+  stroke: var(--primary);
+}
+.feature[open] {
+  border-color: var(--primary);
+}
+.feature[open] .brief {
+  display: none;
+}
 .tag {
   display: inline-block;
   font-size: 11px;
@@ -393,7 +449,7 @@ h2 {
   padding: 2px 6px;
   position: absolute;
   top: 22px;
-  right: 22px;
+  right: 54px;
 }
 
 /* Screenshots of the app. Drop the images in landing/img/ with these names;
@@ -668,9 +724,6 @@ footer {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .features {
-    grid-template-columns: 1fr 1fr;
-  }
   .foot {
     grid-template-columns: 1fr 1fr;
   }
@@ -695,8 +748,41 @@ footer {
   }
 }
 @media (max-width: 600px) {
+  /* Two by two, with smaller text. */
   .features {
-    grid-template-columns: 1fr;
+    --gap: 10px;
+  }
+  .feature {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .feature .ico {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+  .feature .ico svg {
+    width: 18px;
+    height: 18px;
+  }
+  .feature h3 {
+    margin-bottom: 4px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .feature p {
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+  /* The title of the section already says that this is the app. */
+  .feature .tag {
+    display: none;
+  }
+  .feature .arrow {
+    top: 14px;
+    right: 10px;
   }
 }
 @media (max-width: 420px) {

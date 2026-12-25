@@ -121,6 +121,37 @@ const showFact = () => {
   );
 };
 
+// The cards live in separate columns. When one opens, the cards of the other
+// columns share the extra height, so that all the columns end together.
+const twoColumns = matchMedia("(max-width: 820px)");
+const placeFeatures = () => {
+  const cards = [...document.querySelectorAll(".feature")].sort(
+    (a, b) => a.dataset.order - b.dataset.order,
+  );
+  const columns = Array.from({ length: twoColumns.matches ? 2 : 3 }, () => {
+    const column = document.createElement("div");
+    column.className = "column";
+    return column;
+  });
+  cards.forEach((card, i) => columns[i % columns.length].append(card));
+  $("features").replaceChildren(...columns);
+  levelFeatures();
+};
+// Closed cards all get the height of the tallest one, to keep the lines even.
+const levelFeatures = () => {
+  const box = $("features");
+  box.style.removeProperty("--card-height");
+  box.style.alignItems = "flex-start"; // Their own height, not the shared one.
+  const heights = [...box.querySelectorAll(".feature:not([open])")].map(
+    (card) => card.getBoundingClientRect().height,
+  );
+  box.style.setProperty("--card-height", `${Math.max(...heights)}px`);
+  box.style.alignItems = "";
+};
+twoColumns.addEventListener("change", placeFeatures);
+addEventListener("resize", levelFeatures);
+document.fonts.ready.then(levelFeatures);
+
 const applyLanguage = () => {
   const strings = s();
   document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es" }[
@@ -145,14 +176,19 @@ const applyLanguage = () => {
     );
   $("features").innerHTML = strings.features
     .map(
-      ([icon, title, text, appOnly]) => `
-    <div class="feature">
+      ([icon, title, brief, text, appOnly], order) => `
+    <details class="feature" name="feature" data-order="${order}">
+      <summary>
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg></div>
       <h3>${title}${appOnly ? `<span class="tag">${strings.onlyApp}</span>` : ""}</h3>
+      <p class="brief">${brief}</p>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
       <p>${text}</p>
-    </div>`,
+    </details>`,
     )
     .join("");
+  placeFeatures();
   // Screenshot files: img/generator-pt.png, img/vault-en.png... A missing file
   // shows the placeholder text instead.
   $("shots").innerHTML = SHOTS.map(

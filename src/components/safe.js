@@ -1,6 +1,1 @@
-// Text from the data, ready to go inside the HTML of a component.
-const safe = (text) =>
-  String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll('"', "&quot;");
+const safe=l=>String(l).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");

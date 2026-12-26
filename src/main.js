@@ -1,17 +1,1 @@
-// Puts the cards on the page, from the lists in data.
-document
-  .getElementById("projetos")
-  .insertAdjacentHTML("afterbegin", PROJECTS.map(projectCard).join(""));
-document.getElementById("agentes").innerHTML = AGENTS.map(agentCard).join("");
-
-// A quick tap ends before the button has time to move: the pressed look stays
-// for a moment, so that the person sees it.
-document.addEventListener("pointerdown", (event) => {
-  const pressed = event.target.closest(".btn, .person");
-  if (!pressed) return;
-  pressed.classList.add("pressed");
-  const release = () =>
-    setTimeout(() => pressed.classList.remove("pressed"), 160);
-  addEventListener("pointerup", release, { once: true });
-  addEventListener("pointercancel", release, { once: true });
-});
+document.getElementById("projects").insertAdjacentHTML("afterbegin",PROJECTS.map(projectCard).join("")),document.getElementById("agents").innerHTML=AGENTS.map(agentCard).join(""),document.addEventListener("pointerdown",n=>{const e=n.target.closest(".btn, .person");if(!e)return;e.classList.add("pressed");const t=()=>setTimeout(()=>e.classList.remove("pressed"),160);addEventListener("pointerup",t,{once:!0}),addEventListener("pointercancel",t,{once:!0})});

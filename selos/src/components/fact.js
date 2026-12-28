@@ -1,0 +1,1 @@
+const factCard=n=>{const c=n.querySelector(".fact-stack");let a=Math.floor(Math.random()*s().facts.length);const r=()=>[...c.children].forEach((t,e)=>t.classList.toggle("on",e===a%c.children.length));return n.onclick=()=>{a+=1,r()},()=>{c.innerHTML=s().facts.map(t=>`<p>${t}</p>`).join(""),r()}};
